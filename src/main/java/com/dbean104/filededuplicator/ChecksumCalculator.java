@@ -13,7 +13,7 @@ public class ChecksumCalculator {
     }
 
     public String checksum(byte[] data) {
-        final byte[] hash = messageDigest.digest();
+        final byte[] hash = messageDigest.digest(data);
         return new BigInteger(1, hash).toString(16);
     }
 
