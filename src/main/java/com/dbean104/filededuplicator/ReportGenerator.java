@@ -4,8 +4,6 @@ import java.io.*;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public class ReportGenerator {
 
@@ -16,10 +14,6 @@ public class ReportGenerator {
     }
 
     private void writeOutput(Path masterFolder, Path duplicateFolder, Map<String, List<FileProperties>> duplicatesInMasterFolder, List<DuplicateEntry> duplicates) {
-        if (duplicatesInMasterFolder.isEmpty() && duplicates.isEmpty()) {
-            // do nothing
-            return;
-        }
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("deduplication_report.txt"))) {
             if (!duplicatesInMasterFolder.isEmpty()) {
                 bw.write("Duplicates found in master folder " + masterFolder + ":");
@@ -55,7 +49,7 @@ public class ReportGenerator {
 
     private void write(BufferedWriter writer, DuplicateEntry duplicateEntry) throws IOException {
         final List<Path> duplicates = duplicateEntry.duplicates();
-        final String initialLine = String.join(",", duplicateEntry.checksum(), Long.toString(duplicateEntry.size()), duplicateEntry.masterFilePath().toString(), duplicates.get(0).toString());
+        final String initialLine = String.join(",", duplicateEntry.checksum(), Long.toString(duplicateEntry.size()), duplicateEntry.masterFilePath().toString(), duplicates.getFirst().toString());
         writer.write(initialLine);
         writer.newLine();
         for (int i = 1; i < duplicates.size(); i++) {
